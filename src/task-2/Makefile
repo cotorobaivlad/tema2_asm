@@ -13,13 +13,13 @@ subtask1.o: subtask1.asm
 subtask2.o: subtask2.asm
 	nasm -f elf $^ -o $@
 
-check_requests.o: check_requests.c
+check_events.o: check_events.c
 	gcc -c -g -m32 $^ -o $@
 
-checker: check_requests.o subtask1.o subtask2.o
+checker: check_events.o subtask1.o subtask2.o
 	gcc -no-pie -m32 -g $^ -o $@
 	rm *.o
 
 clean:
 	rm -f checker
-	rm -f output/requests_*
+	rm -f output/events_*

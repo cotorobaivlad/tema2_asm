@@ -2,16 +2,18 @@
 
 ; declare your structs here
 
+section .data
+
 section .text
-    global sort_requests
+    global check_events
     extern printf
 
-sort_requests:
+check_events:
     ;; DO NOT MODIFY
     enter 0,0
     pusha
 
-    mov ebx, [ebp + 8]      ; requests
+    mov ebx, [ebp + 8]      ; events
     mov ecx, [ebp + 12]     ; length
     ;; DO NOT MODIFY
 

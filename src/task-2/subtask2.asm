@@ -3,17 +3,16 @@
 ; declare your structs here
 
 section .text
-    global check_passkeys
+    global sort_events
     extern printf
 
-check_passkeys:
+sort_events:
     ;; DO NOT MODIFY
     enter 0, 0
     pusha
 
-    mov ebx, [ebp + 8]      ; requests
+    mov ebx, [ebp + 8]      ; events
     mov ecx, [ebp + 12]     ; length
-    mov eax, [ebp + 16]     ;
     ;; DO NOT MODIFY
 
     ;; Your code starts here
