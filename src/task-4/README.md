@@ -1,60 +1,44 @@
-## Task 4 - Labyrinth (30p)
-Suricata Zoly a ajuns acum și la ultima încercare: labirintul pus în calea ei de către ursul Maloo(ma).
-Pentru a rezolva acest task, trebuie să o ajutați pe Zoly să găsească ieșirea din labirint,
-rezolvând infama problemă **BDLP** (Break Dynamic Labyrinth Problem).
+## Task 4 - Sudoku (30p)
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="../images/bear.webp" width="300" height="300">
-</div>
+### The Story
 
-Labirintul ursului Maloo(ma) are forma unui array bidimensional (o matrice) de caractere, alocat dinamic.
-Codificarea labirintului este următoarea:
-- Fiecare element din matrice reprezintă o celulă a labirintului.
-- Atunci când valoarea unui element din matrice este `1` (cod ASCII `0x39`), acea celulă este reprezentată de un zid, iar Zoly nu se poate deplasa în ea.
-- Atunci când valoarea unui element din matrice este `0` (cod ASCII `0x30`), acea celulă este liberă, iar Zoly se poate deplasa în ea.
+After all that hard work, Alex decided to take a break and play his favourite game: Sudoku.
+What he would usually do is check out [his favourite sudoku youtuber](https://www.youtube.com/channel/UCC-UOdK8-mIjxBQm_ot1T-Q) and choose a sudoku from there, but today he wanted to take a break from all the technology and go old-school: Pen and Paper.
+There is one problem though: he wants to be 100% sure he didn't make any mistakes.
+Help him out by making a small checker that tells him which rows, columns, or boxes are wrong (if any).
 
-Poziția suricatei în labirint este reprezentată mereu de o pereche (linie, coloană).
-Dacă labirintul are `m` linii și `n` coloane, vom avea linii și coloane numerotate de la `0` la `m - 1`, respectiv de la `0` la `n - 1`.
+### The Task
 
-Suricata va porni mereu din poziția `(0, 0)` și se poate deplasa în una din căsuțele vecine de sus, de jos, din dreapta sau din stânga.
-Suricata nu se poate deplasa în diagonală.
+First, let's recap the rules of sudoku:
+- In each row, the digits 1-9 must appear exactly once
+- In each column, the digits 1-9 must appear exactly once
+- In each box, the digits 1-9 must appear exactly once
+- Rows are numbered 0 to 8 from top to bottom.
+- Columns are numbered 0 to 8 lef to right.
+- Boxes are numbered 0 to 8 from the top-left, and continuing left to right, wrapping around when hitting the right edge of the board (see image).
 
-Ieșirea din labirint este atinsă în momentul în care suricata reușește să ajungă pe linia `m - 1` sau pe coloana `n - 1` a labirintului.
-Scopul nostru este să aflăm linia și coloana de ieșire din labirint.
+![sudoku](../images/sudoku.png)
 
-Pentru simplificarea task-ului, ursul Maloo(ma) oferă următoarele garanții:
-- **Din fiecare poziție curentă, suricata Zoly poate accesa doar poziția precedentă (lucru care trebuie evitat, pentru a nu se întoarce înapoi pe drum) și o singură poziție viitoare, restul căsuțelor vecine fiind ocupate de ziduri.**
-- Labirintul are o singură rezolvare corectă.
+Your task is to implement three functions in assembly:
+- `int check_row(char* sudoku, int row)`
+- `int check_column(char* sudoku, int column)`
+- `int check_box(char* sudoku, int box)`
 
-Pentru acest task, va trebui să implementați în fișierul `labyrinth.asm` funcția `solve_labyrinth()`.
+The sudoku board is given as an 81-long char array, and the other three arguments represent which row, column, or box to check as an integer between 0 and 8.
+The sudoku board may contain numbers which are not the digits 1-9.
 
-Antetul funcției este:
+The functions all have a return value: an `int`.
+What this means in practice is that by the end of the function, a value must be left in the `eax` register.
+For the purposes of this homework, the value `1` left in the `eax` register will mean that the checked row/column/box is CORRECT.
+If the value left is `2` it means that it is WRONG.
+All other values are ignored.
 
-```c
-void solve_labyrinth(unsigned int *out_line, unsigned int *out_col, unsigned int m, unsigned int n, char **labyrinth);
-```
+The checker will call these 3 functions and will put your result inside an output file.
+The first line in the output/ref file is the `check_row` results with `row` going from 0 to 8 in that order.
+The second line are the results of `check_column` and the third of `check_box`.
 
-Semnificația argumentelor este:
-- **out_line**: pointer la index-ul liniei corespunzătoare căsuței prin care suricata iese din labirint
-- **out_col**: pointer la index-ul coloanei corespunzătoare căsuței prin care suricata iese din labirint
-- **m**: numărul de linii din labirint
-- **n**: numărul de coloane din labirint
-- **labyrinth**: array-ul bidimensional, alocat dinamic, care conține reprezentarea labirintului
+**Solutions which return hard-coded values that only aim to get partial points and don't try to solve the task at all (such as always returning 1) will not be given any points. You must at the very least TRY to solve this properly.**
 
-Codul vostru trebuie să rezolve labirintul și să salveze la adresa `out_line` index-ul liniei de ieșire, respectiv la adresa `out_col` index-ul coloanei de ieșire.
-
-**HINT: Pentru a fi siguri că la niciun pas nu vă întoarceți în poziția precedentă (ceea ce vă poate aduce într-o buclă infinită), puteți marca mereu cu caracterul `1` poziția curentă înainte de a vă muta mai departe.**
-
-Mai jos avem câteva exemple de labirint și de rezolvare a acestuia.
-
-<img title="Labirinth Solved" alt="Labyrinth Solved" src="../images/labyrinth.png">
-
-### Indicație
-
-O matrice alocată dinamic are forma din figura de mai jos.
-Spre deosebire de un array bidimensional alocat static, în acest caz nu putem garanta că liniile succesive din matrice vor fi plasate una în continuarea celeilalte în memorie, ci doar că fiecare linie este continuă în memorie.
-Pentru mai multe detalii, puteți consulta și [această secțiune](https://github.com/systems-cs-pub-ro/iocla/tree/master/laborator/content/operatii-memorie-gdb#pointeri-la-tablouri) din laborator.
-
-<img title="Dynamic Array" alt="Dynamic Array" src="../images/dynamic_array.png">
+> *Hint:* You can solve this using [Simon's](https://www.youtube.com/channel/UCC-UOdK8-mIjxBQm_ot1T-Q) sudoku secret he only tells his favourite people. This will only make solving this marginally easier, so if you don't know it already it might not be worth the effort to try and find out.
 
 ---
