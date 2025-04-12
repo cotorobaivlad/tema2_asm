@@ -7,16 +7,16 @@ build: checker
 run: checker
 	./checker
 
-check_permission.o: check_permission.asm
+remove_numbers.o: remove_numbers.asm
 	nasm -f elf $^ -o $@
 
 checker.o: checker.c
 	gcc -c -g -m32 -no-pie $^ -o $@
 
-checker: checker.o  check_permission.o
+checker: checker.o  remove_numbers.o
 	gcc -m32 -g -no-pie $^ -o $@
 	rm *.o
 
 clean:
-	rm  checker
-	rm  output/permission_*
+	rm checker
+	rm output/remove_*

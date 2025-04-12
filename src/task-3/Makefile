@@ -7,17 +7,17 @@ build: checker
 run: checker
 	./checker
 
-treyfer.o: treyfer.asm
+base64.o: base64.asm
 	nasm -f elf $^ -o $@
 
-check_treyfer.o: check_treyfer.c
+check_base64.o: check_base64.c
 	gcc -c -g -m32 $^ -o $@
 
-checker: check_treyfer.o  treyfer.o
+checker: check_base64.o  base64.o
 	gcc -m32 -no-pie -g $^ -o $@
 
 clean:
-	rm output/treyfer_*
+	rm output/base64_*
 	rm -f checker
 	rm *.o 2> /dev/null
 

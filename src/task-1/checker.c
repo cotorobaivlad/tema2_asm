@@ -1,82 +1,114 @@
 #include <stdio.h>
 
-#include "constants.h"
+#define NO_TASKS 10
 
-void check_permission(unsigned int n, unsigned int* res);
+extern void remove_numbers(int *a, int n, int *target, int *ptr_len);
 
-unsigned int readInput(char *filename)
+void readInput(char *filename, int *a, int *ptr_n)
 {
-    FILE *input = fopen(filename, "r");
-    int input_number = 0, room;
+	FILE *input = fopen(filename, "r");
 
-	// read the id of the user
-    fscanf(input, "%d\n", &input_number);
-	input_number = input_number << 24;
+	fscanf(input, "%d", ptr_n);
+	for (int i = 0; i < (*ptr_n); ++i) {
+		fscanf(input, "%d", &a[i]);
+	}
 
-	// read the rooms that he wants access to
-	while (fscanf(input, "%d\n", &room) != -1) 
-		input_number = input_number | (1 << (room));
-	
-    fclose(input);
-
-    return input_number;
+	fclose(input);
 }
 
-int readRef(char *filename)
+void readRef(char *filename, int *ref_buffer, int *ptr_ref_n)
 {
-    FILE *ref = fopen(filename, "r");
+	FILE *ref = fopen(filename, "r");
 	int ref_num;
 
-	// read the id of the user
-	fscanf(ref, "%d\n", &ref_num);
-   
-    fclose(ref);
-
-	return ref_num;
+	fscanf(ref, "%d", ptr_ref_n);
+	for (int i = 0; i < (*ptr_ref_n); ++i) {
+		fscanf(ref, "%d", &ref_buffer[i]);
+	}
+	fclose(ref);
 }
 
-void printOutput(char *filename, int res)
+void printOutput(char *filename, int *out_buffer, int out_n)
 {
-    FILE *output = fopen(filename, "w");
+	FILE *output = fopen(filename, "w");
 
-    fprintf(output, "%d\n", res);
+	fprintf(output, "%d\n", out_n);
+	for (int i = 0; i < out_n; ++i) {
+		fprintf(output, "%d ", out_buffer[i]);
+	}
+	fprintf(output, "\n");
 
-    fclose(output);
+	fclose(output);
 }
 
+void sort(int *buffer, int n)
+{
+	for (int i = 0; i < n; ++i) {
+		int min_pos = i;
 
+		for (int j = i + 1; j < n; ++j) {
+			if (buffer[j] < buffer[min_pos]) {
+				min_pos = j;
+			}
+		}
 
-int main(int argc, char **argv) {
+		int tmp = buffer[i];
+		buffer[i] = buffer[min_pos];
+		buffer[min_pos] = tmp;
+	}
+}
+
+int check(int *out_buffer, int out_n, int *ref_buffer, int ref_n)
+{
+	if (out_n != ref_n) {
+		return 0;
+	}
+
+	sort(out_buffer, out_n);
+	sort(ref_buffer, ref_n);
+
+	for (int i = 0; i < out_n; ++i) {
+		if (out_buffer[i] != ref_buffer[i]) {
+			return 0;
+		}
+	}
+
+	return 1;
+}
+
+int main(int argc, char **argv)
+{
 	float score = 0;
 	unsigned int x, ref;
 	char input_file[30], output_file[30], ref_file[30];
 
 	printf("--------------TASK 1--------------\n");
 
+	int in_buffer[256], out_buffer[256], ref_buffer[256];
+	int in_n, out_n = 0, ref_n;
+
 	for (int i = 0; i < NO_TASKS; i++) {
 		/* read input */
-		sprintf(input_file, "./input/permission_%d.in", i + 1);
-		sprintf(ref_file, "./ref/permission_%d.ref", i + 1);
+		sprintf(input_file, "./input/remove_%d.in", i + 1);
+		sprintf(ref_file, "./ref/remove_%d.ref", i + 1);
 
-		x = readInput(input_file);
+		readInput(input_file, in_buffer, &in_n);
+		readRef(ref_file, ref_buffer, &ref_n);
 
-		ref = readRef(ref_file);
+		remove_numbers(in_buffer, in_n, out_buffer, &out_n);
 
-		unsigned int res = 2;
-		check_permission(x, &res);
+		sprintf(output_file, "./output/remove_%d.out", i + 1);
+		printOutput(output_file, out_buffer, out_n);
 
-		if (res == ref) {
+		if (check(out_buffer, out_n, ref_buffer, ref_n)) {
 			printf("Test %02d.................PASSED: %.1fp\n", i + 1, 1.5);
 			score += 1.5;
-		} 
+		}
 		else {
 			printf("Test %02d.................FAILED: %.1fp\n", i + 1, 0.0);
 		}
-
-		sprintf(output_file, "./output/permission_%d.out", i + 1);
-		printOutput(output_file, res);
-		
 	}
+
 	printf("\nTASK 1 SCORE: %.2f / 15.00\n\n", score);
 
 	return 0;
