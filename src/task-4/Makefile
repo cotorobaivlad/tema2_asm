@@ -7,16 +7,18 @@ build: checker
 run: checker
 	./checker
 
-labyrinth.o: labyrinth.asm
+sudoku.o: sudoku.asm
 	nasm -f elf $^ -o $@
 
-check_labyrinth.o: check_labyrinth.c
+check_sudoku.o: check_sudoku.c
 	gcc -c -g -m32 -no-pie $^ -o $@
 
-checker: check_labyrinth.o  labyrinth.o
+checker: sudoku.o check_sudoku.o
 	gcc -m32 -g -no-pie $^ -o $@
 	rm *.o
 
 clean:
 	rm -f checker
-	rm -f output/labyrinth_*
+	rm -f check_sudoku.o
+	rm -f sudoku.o
+	rm -f output/test_*
