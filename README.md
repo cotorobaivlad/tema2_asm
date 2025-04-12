@@ -60,102 +60,79 @@ Figura de mai jos ilustrează formatul acestui argument.
 **Al doilea argument** (`res`) reprezintă adresa de memorie la care funcția trebuie să scrie rezultatul verificării. Dacă furnica cu identificatorul `i` poate rezerva toate sălile dorite, valoarea `1` trebuie scrisă la adresa `res`. Dacă furnica nu poate rezerva una sau mai multe din sălile dorite, valoarea `0` trebuie scrisă la adresa `res`.
 
 Funcția trebuie completată în cadrul fișierului `check_permission.asm`.
-## Task 2 - Requests (20p)
+## Task 2 - Events
 
-Pentru a intra în tribul lui, ratonul inginer îi cere lui Zoly să implementeze un sistem de login.
+To manage his events without using Instagram, Alex decided to automate the
+generation of event dates, but unfortunately he is not the ultimate engineer
+yet, so some of the events are invalid. Help him check which events are invalid
+and sort them by different attributes.
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/racoon.webp" width="300" height="300">
-</div>
-
-Se dau structurile simplificate ale unui login request:
+There are two structures used for this task, which are both packed:
 
 ```c
-    struct creds {
-        unsigned short passkey;
-        char username[51];
+    struct date {
+        uint8_t day;
+        uint8_t month;
+        uint16_t year;
     };
 
-    struct request {
-        unsigned char admin;
-        unsigned char prio;
-        struct creds login_creds;
+    struct event {
+        char name[31];
+        uint8_t valid;
+        struct date date;
     };
 ```
 
-### Exercițiul 1 (10p)
+### Subtask 1
 
-Pentru această parte a task-ului, aveți de implementat funcția `sort_requests()` în fișierul *subtask1.asm*.
-Această funcție va simula sortarea tuturor request-urilor de login.
+For this subtask, you have to check if the date of each event is valid, based
+on the next rules:
 
-Pentru a ințelege mai bine cum funcționează un login request, vom explica mai jos ce înseamnă fiecare field al structurilor:
+- The year should be between 1990 and 2030
+- The month should be between 1 and 12
+- The day should be between 1 and the last day of each month (e.g. for January the last day is 31, for February, it is 28)
 
-- `admin` ne spune dacă request-ul e făcut de un admin
-- `prio` reprezintă prioritatea pe care o are un request
-- `creds` reprezintă o structură de tip creds
-- `passkey` reprezintă passkey-ul necesar ca login-ul să fie realizat
-- `username` reprezintă un string de identificare unic pentru fiecare request
+If a date is valid, set the `valid` flag in the `event` structure to 1 (True), to 0 (False) otherwise.
 
-Pentru a sorta request-urile, stabilim următoarele reguli:
-
-- Request-urile trebuie să fie sortate astfel încât request-urile făcute de admini să fie primele.
-- Request-urile trebuie sortate după prioritate; prioritatea reprezentată de un număr mai mic e mai "mare".
-- Request-urile cu aceeași prioritate trebuie apoi sortate alfabetic dupa username.
-
-Sortarea se va face **in place**, adică vectorul `requests` prezentat mai jos va trebui, în urma apelului funcției, să fie sortat.
-
-Antetul funcției este:
+The function definition is:
 
 ```c
-void sort_requests(struct request *requests, int len);
+void check_events(struct event *events, int len);
 ```
 
-Semnificația argumentelor este:
+The arguments are:
 
-- **requests:** adresa de început a vectorului de request-uri
-- **len:** numărul de request-uri
+- **events:** start address of the events array
+- **len:** number of events in the array
 
-**Atenție!** Nu puteți folosi funcții externe pentru a sorta vectorul sau pentru a compara username-urile.
+### Subtask 2
 
+For this subtask, you have to sort the events resulted after the first subtask
+following the next steps while comparing two events:
 
-### Exercițiul 2 (10p)
+- if an event is valid, it is **not** considered greater, which means all the valid events should come first
+- if two events are valid, they should be sorted by their date, by year, then by month, then by date
+- if the dates of two events are equal, they should be sorted like using `strcmp()` function by their name and using its result, so if the result is negative, it means the first name should come first in the sorted array
 
-În continuarea exercițiului 1, acum trebuie să implementați funcția `check_passkeys()` în fișierul *subtask2.asm*.
-Această funcție va verifica dacă passkey-ul din interiorul request-ului este unul corect, care nu e asociat unui hacker.
+The sorting should be done **in place**, that means that the array given as input should contain the sorted
+events and that is what will be checked.
 
-Suricata Zoly s-a prins de faptul că există și niște hackeri care vor să spargă sistemul, dar și de metoda prin care vor să păcălească login-ul.
-Aceștia setează mereu primul bit și ultimul bit din `passkey`, iar pentru cei 14
-biți rămași fac următoarele:
+The function definition is:
 
-- pentru cei mai puțin semnificativi 7 biți: număr par de biți de `1`
-- pentru cei mai semnificativi 7 biți: număr impar de biți de `1`
-
-**Exemplu:**
-```
-    1000 1110 0110 0001 => hacker
-```
-
-Va trebui să puneți valorile obținute în vectorul `connected[]` prezentat mai jos.
-Veți pune `0` pentru request-urile care nu sunt făcute de hackeri, `1` pentru cele făcute de hackeri.
-
-Antetul funcției este:
 ```c
-void check_passkeys(struct request *requests, int len, char *connected);
+void sort_events(struct event *events, int len);
 ```
 
-Semnificația argumentelor este:
+The arguments are:
 
-- **requests:** adresa de început a vectorului de request-uri
-- **len:** numărul de request-uri
-- **connected:** adresa de început a vectorului pentru conexiuni
+- **events:** start address of the events array
+- **len:** number of events in the array
 
-**Se garantează că toate valorile rămân în limitele tipurilor de date din definiția structurilor.**
+**All the data in the structures will be limited to their data type size and the name of the events is unique!**
 
-#### **Observație**
+#### **Important Notice**
 
-Pentru exercițiul 2 se va folosi același vector folosit și la exercițiul 1. Nu puteți face
-exercițiul 2 fără să rezolvați exercițiul 1, deoarece ordinea de parcurgere a request-urilor
-trebuie să fie cea sortată.
+For the second subtask will be used the same array given as input in the first subtask, this means that any wrong modifications of the structures during the first subtask will affect the second task and it will result in a failed test. The second subtask can not be completed without completing the first subtask.
 
 ---
 
