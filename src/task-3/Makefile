@@ -17,7 +17,7 @@ checker: check_base64.o  base64.o
 	gcc -m32 -no-pie -g $^ -o $@
 
 clean:
-	rm output/base64_*
+	rm -f output/base64_*
 	rm -f checker
-	rm *.o 2> /dev/null
+	rm -f *.o 2> /dev/null
 
