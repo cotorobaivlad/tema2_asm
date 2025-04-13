@@ -1,65 +1,56 @@
 # Tema 2 - Intrusion Detection with Suricata
 
-**Responsabili**
-- Florin Postolache
-- Răzvan Vîrtan
-- Mircea Preoteasa
+**Authors**
+- Nicolae-Cristian Macovei
+- Teodor Andrei Vica
+- George Cosma
 - Rareș Constantin
 
 ---
 
-Suricata Zoly a exagerat în ultimele săptămâni cu pasiunea ei pentru programarea funcțională.
-Ca urmare, a fost izolată de tribul ei și trebuie să își găsească o nouă casă alături de alte animale din habitat.
-Pentru a nu fi considerată însă un intrus în noile vizuini, fiecare tovarăș animal îi cere lui Zoly să rezolve anumite task-uri în limbaj de asamblare.
-Sarcina voastră în cadrul acestei teme este să o ajutați pe Zoly să își găsească o nouă casă.
+ALEX IS BACK!
+Following the first task, Alex — our modern TikTok brainrot specialist — has returned with new challenges for you. In his mission to escape Instagram’s endless scroll, he has begun implementing a much more powerful algorithm that will revolutionize the world. In building this top-secret algorithm, Alex is looking for help with implementing certain parts he can’t handle right now.
 
 <div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/ids_suricata.png" width="300" height="300">
+    <img title="IDS" alt="IDS" src="./src/images/img1.png" width="300" height="450">
 </div>
 
-**Zoly vă sfătuiește să rezolvați tema pe mașina virtuală de PCLP2 / IOCLA.**
-**Dacă lucrați pe alt sistem (WSL, Linux nativ), vă sfătuiește să testați rezolvarea și pe VM-ul de PCLP2.**
+**Alex advises you to complete the assignment on the PCLP2 / IOCLA virtual machine.**
+**If you're working on a different system (WSL, native Linux), he advises you to also test your solution on the PCLP2 VM.**
 
 ---
-## Task 1 - Permissions (15p)
+## Task 1 - Numbers (15p)
 
-Pentru a strânge niște bani de buzunar și de călătorie, Zoly a acceptat un job la negru de la vecinele sale furnicile.
+To be able to implement the revolutionary algorithm, Alex needs to get rid of certain numbers that could stand in his way. Therefore, we divide task 1 into two parts/subtasks as follows:
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/suricata-task-1.webp" width="300" height="300">
-</div>
+### Subtask 1 - Odd numbers
 
-Job-ul constă în crearea unei funcții care verifică dacă o anumită furnică are voie să rezerve sălile pe care le dorește din mușuroi.
+Posts with odd IDs are considered brainrot, so in this subtask, you need to remove the odd numbers from a list of numbers provided as a parameter. The numbers in the list represent the IDs of certain Instagram posts.
 
-Mușuroiul are 24 de săli, numerotate de la **0 la 23**.
+### Subtask 2 - Power-numbers
 
-Pentru a-i ușura treaba lui Zoly, aceasta are la dispoziție o listă în care se specifică sălile pe care fiecare furnică le poate rezerva.
-Lista este reprezentată de vectorul global de întregi `ant_permissions[]`, aflat în fișierul `constants.h`. Acest vector poate fi accesat din fișierul `check_permission.asm` cu ajutorul label-ului `ant_permissions`.
-Elementul de la poziția `i` din vector reprezintă lista de săli pe care furnica cu id-ul `i` le poate accesa.
-Atunci când bitul `j` are valoarea `1` în elementul de la poziția `i`, furnica cu id-ul `i` poate accesa sala `j`.
+Once the odd numbers have been removed, Alex asks us to also eliminate the numbers in the list that are powers of 2. As a result, the posts with those IDs will disappear after removing the numbers from the list, making it easier for Alex to implement his algorithm.
 
-**Observație** Din moment ce avem doar 24 de săli, asta înseamnă că cei mai semnificativi 8 biți ai fiecărui element din `employee_permissions[]` vor fi mereu 0.
+<br>
+It is important to note that your implementation should not modify the original list, but instead store the numbers that meet the conditions of the two subtasks in a separate list. Additionally, the subtasks are not independent. They serve merely as a formal way to divide task 1 into two parts, but essentially they form a single function. Implementing subtask 1 without subtask 2 will result in receiving only half of the total points for the task.
 
-Funcția pe care Zoly trebuie să o implementeze are antetul de mai jos.
+<br>
+The function that Alex needs to implement has the following header:
 
 ```c
-void check_permission(unsigned int n, unsigned int *res);
+void remove_numbers(int *a, int n, int *target, int *ptr_len);
 ```
 
-**Primul argument** (`n`) este un întreg pe 32 de biți.
-Primii 8 cei mai semnificativi biți din cadrul numărului reprezintă identificatorul `i` al furnicii.
-Restul de 24 de biți au următoarea semnificație: bitul `j` ne spune dacă furnica `i` dorește să rezerve sala `j`.
-O furnică poate cere să rezerve mai multe săli simultan.
-Figura de mai jos ilustrează formatul acestui argument.
+**The first argument** (`a`) is a list of 32-bit numbers.
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/Schema_task1.png">
-</div>
+**The second argument** (`n`) represents the number of elements in the original list.
 
+**The third argument** (`target`) represents the memory address where the function should write the result after removing the unwanted numbers. Thus, after completing the two subtasks, `target` will contain the new list with only the numbers accepted by Alex.
 
-**Al doilea argument** (`res`) reprezintă adresa de memorie la care funcția trebuie să scrie rezultatul verificării. Dacă furnica cu identificatorul `i` poate rezerva toate sălile dorite, valoarea `1` trebuie scrisă la adresa `res`. Dacă furnica nu poate rezerva una sau mai multe din sălile dorite, valoarea `0` trebuie scrisă la adresa `res`.
+**The fourth argument** (`ptr_len`) represents the memory address where the function must write the number of elements in the newly created list.
 
-Funcția trebuie completată în cadrul fișierului `check_permission.asm`.
+The function must be completed in the `remove_numbers.asm` file.
+
 ## Task 2 - Events
 
 To manage his events without using Instagram, Alex decided to automate the
@@ -291,49 +282,48 @@ The second line are the results of `check_column` and the third of `check_box`.
 
 ## Coding Style & README (10p)
 
-Pentru că este o suricată elegantă, Zoly are nevoie de un cod assembly ordonat și inteligibil, care să respecte câteva reguli de good practice:
+To be able to use your solutions in the implementation of the secret algorithm, Alex needs well-structured and readable assembly code that follows a few good practice rules:
 
-- scrierea unui cod lizibil
-- indentarea consecventă (recomandarea este label-uri la început de linie, instrucțiuni indentate la un tab)
-- utilizarea unor nume sugestive pentru label-uri
-- prezența comentariilor **relevante și necesare** în cod
-- scrierea unor linii de cod (sau README) de maxim 80-100 de caractere
+- writing readable code
+- consistent indentation (the recommendation is to place labels at the beginning of the line and indent instructions with one tab)
+- using meaningful names for labels
+- including **relevant and necessary** comments in the code
+- writing code lines (or README) with a maximum of 80–100 characters
 
-De asemenea, va trebui să includeți o scurtă explicație a rezolvării fiecărui task într-un fișier README.
+You will also need to include a brief explanation of the solution for each task in a README file.
 
-**Punctajul pe coding style și README nu este inclus în checker și va fi acordat la corectare.**
+**The score for coding style and README is not included in the checker and will be awarded during evaluation.**
 
 ---
 
 ## Checker
 
-Pentru a folosi checker-ul `local_checker.py`, este necesar să aveți Python3 instalat.
+To use the checker `local_checker.py`, you need to have Python3 installed.
 
-Pentru a vedea lista de argumente posibile a script-ului:
+To view the list of possible script arguments:
 
 ```bash
     python3 local_checker.py --help
 ```
 
-Pentru a rula toate testele:
+To run all tests:
 
 ```bash
     python3 local_checker.py --all
 ```
-
-Pentru a crea arhiva pe care trebuie să o încărcați pe Moodle (**nu include README, acest fișier trebuie adăugat de voi manual în arhiva finală.**):
+To create the archive that you need to upload on Moodle (**does not include the README; you must manually add this file to the final archive**):
 
 ```bash
     python3 local_checker.py --zip
 ```
 
-La o rulare normală, checker-ul nu va păstra output-urile voastre, ci va face clean.
-Pentru a păstra output-urile, adăugați argumentul `--no_clean` la comanda de rulare a checker-ului.
+During a normal run, the checker will not keep your outputs—it will perform a clean.
+To keep the outputs, add the `--no_clean` argument when running the checker.
 
 ---
 
-**Suricata Zoly vă mulțumește pentru ajutor și vă așteaptă și la tema 3 ;)**
+**Alex thanks you for your help and looks forward to seeing you for Assignment 3 as well !!!**
 
 <div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/smoking_suricata.png" width="300" height="300">
+    <img title="IDS" alt="IDS" src="./src/images/happyAlex.png" width="400" height="400">
 </div>
