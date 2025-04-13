@@ -117,7 +117,7 @@ void printScore(float *check_tests_score, float *sort_tests_score)
         score += sort_tests_score[i];
     }
 
-    printf("\nTASK 2 SCORE: %.2f / 20.00\n", score);
+    printf("\nTASK 2 SCORE: %.2f / 30.00\n", score);
 }
 
 int compare_structs(struct event *first, struct event *second)
