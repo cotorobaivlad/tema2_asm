@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 #define NUM_TESTS 10
-#define TASK_VALUE 30.0
+#define TASK_VALUE 20.0
 
 int check_row(char* sudoku, int row);
 int check_column(char* sudoku, int column);
@@ -76,7 +76,7 @@ double check_result(int test_no, int* row_results, int* col_results, int* box_re
     }
 
     int points_unscaled = matches_row + matches_box + matches_col;
-    double points = ((double)points_unscaled) * (double)NUM_TESTS / TASK_VALUE;
+    double points = ((double)points_unscaled) / 3 * (double)TASK_VALUE / (double)NUM_TESTS;
 
     if (points_unscaled == 3) {
         printf("Test %d.................PASSED: %.2fp\n", test_no, points);

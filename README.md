@@ -244,7 +244,7 @@ veți modifica în mod direct memoria din array-ul `text` dat ca parametru cu re
 
 ---
 
-## Task 4 - Sudoku (30p)
+## Task 4 - Sudoku (20p)
 
 ### The Story
 

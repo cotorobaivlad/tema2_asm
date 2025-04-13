@@ -1,4 +1,4 @@
-## Task 4 - Sudoku (30p)
+## Task 4 - Sudoku (20p)
 
 ### The Story
 
