@@ -1,4 +1,4 @@
-# Tema 2 - Intrusion Detection with Suricata
+# Homework 2 - Intrusion Detection with Suricata
 
 **Authors**
 - Nicolae-Cristian Macovei
