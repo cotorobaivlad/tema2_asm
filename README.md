@@ -51,7 +51,7 @@ void remove_numbers(int *a, int n, int *target, int *ptr_len);
 
 The function must be completed in the `remove_numbers.asm` file.
 
-## Task 2 - Events
+## Task 2 - Events (30p)
 
 To manage his events without using Instagram, Alex decided to automate the
 generation of event dates, but unfortunately he is not the ultimate engineer
