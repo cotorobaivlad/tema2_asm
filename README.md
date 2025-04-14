@@ -211,7 +211,7 @@ The function must be completed in the `base64.asm` file.
 <br>
 
 ## Task 4 - Sudoku (20p)
-<br>
+
 
 ### The Story
 
