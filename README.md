@@ -277,23 +277,23 @@ You will also need to include a brief explanation of the solution for each task 
 
 ## Checker
 
-To use the checker `checker.py`, you need to have Python3 installed.
+To use the checker `local_checker.py`, you need to have Python3 installed.
 
 To view the list of possible script arguments:
 
 ```bash
-    python3 checker.py --help
+    python3 local_checker.py --help
 ```
 
 To run all tests:
 
 ```bash
-    python3 checker.py --all
+    python3 local_checker.py --all
 ```
 To create the archive that you need to upload on Moodle (**does not include the README; you must manually add this file to the final archive**):
 
 ```bash
-    python3 checker.py --zip
+    python3 local_checker.py --zip
 ```
 
 During a normal run, the checker will not keep your outputs—it will perform a clean.
