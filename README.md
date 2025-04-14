@@ -277,7 +277,10 @@ You will also need to include a brief explanation of the solution for each task 
 
 ## Checker
 
-To use the checker `local_checker.py`, you need to have Python3 installed.
+To use the checker `local_checker.py`:
+-> you need to have Python3 installed
+-> you need to be in `./src`.
+
 
 To view the list of possible script arguments:
 
