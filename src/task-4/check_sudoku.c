@@ -18,7 +18,7 @@ void load_test(unsigned int test_no, char* sudoku) {
 
     for (size_t j = 0; j < 9; j++) {
         for (size_t i = 0; i < 9; i++) {
-            fscanf(file, "%d", &(sudoku[i + j * 9]));
+            fscanf(file, "%hhd", &(sudoku[i + j * 9]));
         }
     }
 
