@@ -8,7 +8,7 @@
 
 ---
 
-ALEX IS BACK!
+#### ALEX IS BACK!
 Following the first task, Alex — our modern TikTok brainrot specialist — has returned with new challenges for you. In his mission to escape Instagram’s endless scroll, he has begun implementing a much more powerful algorithm that will revolutionize the world. In building this top-secret algorithm, Alex is looking for help with implementing certain parts he can’t handle right now.
 
 <div align="center">
@@ -20,6 +20,7 @@ Following the first task, Alex — our modern TikTok brainrot specialist — has
 
 ---
 ## Task 1 - Numbers (15p)
+<br>
 
 To be able to implement the revolutionary algorithm, Alex needs to get rid of certain numbers that could stand in his way. Therefore, we divide task 1 into two parts/subtasks as follows:
 
@@ -51,7 +52,10 @@ void remove_numbers(int *a, int n, int *target, int *ptr_len);
 
 The function must be completed in the `remove_numbers.asm` file.
 
+<br>
+
 ## Task 2 - Events (30p)
+<br>
 
 To manage his events without using Instagram, Alex decided to automate the
 generation of event dates, but unfortunately he is not the ultimate engineer
@@ -125,117 +129,89 @@ The arguments are:
 
 For the second subtask will be used the same array given as input in the first subtask, this means that any wrong modifications of the structures during the first subtask will affect the second task and it will result in a failed test. The second subtask can not be completed without completing the first subtask.
 
----
+<br>
 
 
-## Task 3 - Treyfer (25p)
+## Task 3 - Base64 (25p)
+<br>
 
-Tot cutreierând pe la porțile diferitor animale, Suricata noastră a devenit îngrijorată că datele din valiza sa ar putea să fie furate în timp ce doarme.
-Din această cauză, ea dorește să cripteze tot ce deține folosind un [block cipher](https://en.wikipedia.org/wiki/Block_cipher),
-însă vrea ca acesta să fie cât mai simplu.
+After days and days of trying, Alex realizes there's still one more obstacle to overcome before completing the algorithm. During development, he notices that certain byte strings can be easily corrupted, so he wants to eliminate any risk by ensuring that all information is transmitted in an encrypted form. For this encryption, he chooses a well-known algorithm that is both simple to use and efficient. After much research, he decides on the Base64 encoding algorithm. Below, we’ll briefly describe the algorithm for a better understanding of the task.
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/suricata_crypto.webp" width="300" height="300">
-</div>
 
-După mai multe nopți nedormite de gândire, aceasta se decide asupra cifrului [Treyfer](https://en.wikipedia.org/wiki/Treyfer), care pentru a cripta / decripta un bloc de dimensiune **block_size** de date funcționează conform algoritmului descris în continuare.
-
-Pentru **criptare**, pornim cu textul de `block_size` bytes pe care dorim să-i criptăm și cu o cheie secretă de `block_size` bytes.
-
-Vom pleca cu o variabilă de 1 byte `t`, ce reprezintă starea
-criptării.
-Inițial, aceasta este egală cu primul byte al textului de criptat.
-
-La fiecare rundă, pentru byte-ul de pe poziția `i` din blocul de criptat:
-1. Se adună la `t` byte-ul de pe poziția `i` din **cheia secretă**.
-2. Se substituie `t` cu corespondentul acesteia într-un [S-Box](https://en.wikipedia.org/wiki/S-box), definit [în scheletul temei](https://gitlab.cs.pub.ro/iocla/tema2-2024-private/-/blob/master/src/task-3/treyfer.asm#L4). Practic, înlocuim variabila `t` cu `sbox[t]`.
-3. Se adună la `t` **următorul** byte din bloc. Dacă vorbim de ultimul byte, atunci următorul byte va fi cel de pe poziția 0.
-4. Variabila `t` suferă [o rotație](https://github.com/systems-cs-pub-ro/iocla/tree/master/laborator/content/reprezentare-numere#4-rota%C8%9Bii) la stânga cu 1 bit.
-5. Byte-ul de pe poziția `(i + 1) % block_size` din bloc va fi actualizat cu valoarea variabilei `t`.
-
-Pentru **decriptare**, vom parcurge blocul **în sens invers**  la fiecare rundă
-și vom efectua următoarele operații:
-1. Luăm byte-ul `i` din bloc și adunăm la valoarea sa byte-ul `i` din cheia secretă.
-2. Aplicăm același `S-box` pe byte-ul nou format. Notăm acest rezultat cu `top`.
-3. Luăm byte-ul următor din bloc (poziția `(i + 1) % block_size`) și îi aplicăm o rotire la dreapta cu 1 bit. Notăm acest rezultat cu `bottom`.
-4.  Byte-ul de pe poziția `(i + 1) % block_size` din bloc va fi actualizat cu diferența `bottom - top`.
-
-Pentru o înțelegere mai bună a procesului de criptare / decriptare, Zoly s-a gândit
-la următorul exemplu ce ilustrează **o rundă** de criptare pentru blocuri de **2 bytes**
-(procedeul este similar pentru dimensiunea reală a blocului din task, **8 bytes**):
-
-**Criptarea** textului "mo" cu cheia "da" folosind **S-Box**-ul din scheletul temei:
-
-**Starea inițială (0)**
+#### Base64 algorithm :
+First, we will "split" the string to be transformed into groups of 3 bytes, since the following algorithm operates on 3-byte groups.
+<br>
+Let's assume we have the following 3-byte array:
+<br>
+```bash
+    [0x4D, 0x61, 0x6E] => ASCII : Man
 ```
-text:                   m      o
-ascii_text:             109    111
-cheia:                  d      a
-ascii_cheie:            100    97
-stare(t) = text[0]:     109
+To start, we convert each byte into binary, resulting in the following array:
+<br>
+```bash
+    [01001101, 01100001, 01101110]
 ```
+<br>
+We will concatenate the 3 elements of the array, and then we will get a 24-bit grouping that we will divide into 4 subgroups of 6 bits. This gives the following grouping: 
+<br>
 
-**Pasul 1**:
-1. Adunăm byte-ul corespunzător al cheii (`'d' = 100`): `t = t + key[0] = 109 + 100 = 209`
-2. Facem substituția t = sbox[t], în cazul nostru `t = sbox[209] = 135`
-3. Adunăm următorul byte din bloc (`'o'` = 111): `t = 135 + 111 = 246`
-4. Aplicăm o rotație la stânga pe `t`: `t = 246 <<< 1 = 237`
-5. Actualizăm byte-ul de pe poziția `(i + 1) % block_size = (0 + 1) % 2 = 1` cu valoarea lui `t`, ajungând la următoarea stare:
-    ```
-    ascii_text: 109 237
-    stare (t): 237
-    ```
-
-**Pasul 2**:
-1. Adunăm byte-ul corespunzător al cheii (`'a' = 97`): `t = t + key[1] = 237 + 97 = 78` (luând în considerare overflow-ul pe 1 byte)
-2. Facem substituția `t = sbox[t]`, în cazul nostru `t = sbox[78] = 169`
-3. Adunăm următorul byte din bloc (`109`): `t = 169 + 109 = 22` (după overflow)
-4. Aplicăm o rotație la stânga pe `t`: `t = 22 <<< 1 = 44`
-5. Actualizăm byte-ul de pe poziția `(i + 1) % block_size = (1 + 1) % 2 = 0` cu valoarea lui `t`, ajungând la următoarea stare:
-    ```
-    ascii_text_criptat: 44 237
-    stare (t): 44
-    ```
-
-Pentru **decriptare**, vom porni de la starea tocmai criptată și vom folosi aceeași cheie secretă:
+```bash
+    010011 010110 000101 101110
 ```
-ascii_text_criptat:             44     237
-ascii_cheie:                    100    97
+<br>
+
+Once we have the 4 groups, we convert each group to decimal :
+<br>
+
+```bash
+    19, 22, 5, 46
 ```
+<br>
 
-**Pasul 1**:
-1. Luăm byte-ul de pe ultima poziție (în cazul nostru 1) și adunăm byte-ul corespondent al cheii (`'a' = 97`) => `237 + 97 = 78`
-2. Întrucât `sbox[78] = 169`, notăm `top = 169`
-3. Rotim byte-ul următor din bloc (în cazul nostru poziția 0, deoarece suntem la ultimul byte și nu mai există un byte următor) la dreapta: `44 >>> 1 = 22`, deci `bottom = 22`
-4. Calculăm rezultatul `bottom - top = 22 - 169 = 109` (după underflow) și actualizăm byte-ul de pe poziția `(i + 1) % block_size = (1 + 1) % 2 = 0`, ajungând la starea:
-    ```
-    ascii: 109 237
-    ```
+At this point, we need to look at the Base64 table which will tell us which character we transform each number into. This leads to the following conclusion: 
+<br>
+```bash
+    19  -> T  
+    22  -> W  
+    5  -> F  
+    46  -> u
+```
+<br>
 
-**Pasul 2**:
-1. Luăm byte-ul de pe prima poziție și adunăm byte-ul corespondent al cheii (`'d' = 100`) => `109 + 100 = 209`
-2. Întrucât `sbox[209] = 135`, notăm `top = 135`
-3. Rotim byte-ul următor din bloc (adică byte-ul 1) la dreapta: `237 >>> 1 = 246`, deci `bottom = 246`
-4. Calculăm rezultatul `bottom - top = 246 - 135 = 111` și actualizăm byte-ul de pe poziția 0, ajungând la starea inițială:
-    ```
-    ascii_text_decriptat:  109  111
-    text_decriptat:         m    o
-    ```
+So the result of Base64 encoding is the string `TWFu`.
+<br>
 
-Sarcina voastră este să o ajutați pe Zoly să implementeze metode de criptare și
-decriptare pentru acest cifru, în cazul cu `10` runde de criptare și dimensiunea blocului de `8` bytes.
-Mai precis, va trebui să implementați funcțiile:
-
+You will have to implement the Base64 encoding algorithm for an array that is sent to you as a parameter, the function you have to implement has the following header:
+<br>
 ```c
-void treyfer_crypt(uint8_t text[8], uint8_t key[8]);
-void treyfer_dcrypt(uint8_t text[8], uint8_t key[8]);
+    void base64(char *a, int n, char *target, int *ptr_len);
 ```
-Aceste funcții vor modifica **in-place** blocul de criptat / decriptat. Astfel,
-veți modifica în mod direct memoria din array-ul `text` dat ca parametru cu rezultatul criptării /  decriptării.
+<br>
 
----
+-> **The first argument** is the string on which to apply the encoding algorithm
+<br>
+
+-> **The second argument** is the length of the initial string
+<br>
+
+-> **The third argument** is the memory address where you will put the new encoded string
+<br>
+
+-> **The last argument** represents the memory address where we will store the length of the new encrypted string.
+<br>
+
+The function must be completed in the `base64.asm` file.
+
+> Useful link for Base64 Table and for a better understanding of the algorithm : <br>
+> https://en.m.wikipedia.org/wiki/Base64
+
+> **Other details** <br>
+> It is important to note that we will only have to encode arrays with a number of bytes that is a multiple of 3, in order to remove edge-cases.
+
+<br>
 
 ## Task 4 - Sudoku (20p)
+<br>
 
 ### The Story
 
@@ -254,7 +230,10 @@ First, let's recap the rules of sudoku:
 - Columns are numbered 0 to 8 lef to right.
 - Boxes are numbered 0 to 8 from the top-left, and continuing left to right, wrapping around when hitting the right edge of the board (see image).
 
-![sudoku](./src/images/sudoku.png)
+<!-- ![sudoku](./src/images/sudoku.png) -->
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/sudoku.png" width="500" height="450">
+</div>
 
 Your task is to implement three functions in assembly:
 - `int check_row(char* sudoku, int row)`
@@ -298,23 +277,23 @@ You will also need to include a brief explanation of the solution for each task 
 
 ## Checker
 
-To use the checker `local_checker.py`, you need to have Python3 installed.
+To use the checker `checker.py`, you need to have Python3 installed.
 
 To view the list of possible script arguments:
 
 ```bash
-    python3 local_checker.py --help
+    python3 checker.py --help
 ```
 
 To run all tests:
 
 ```bash
-    python3 local_checker.py --all
+    python3 checker.py --all
 ```
 To create the archive that you need to upload on Moodle (**does not include the README; you must manually add this file to the final archive**):
 
 ```bash
-    python3 local_checker.py --zip
+    python3 checker.py --zip
 ```
 
 During a normal run, the checker will not keep your outputs—it will perform a clean.
