@@ -278,7 +278,9 @@ You will also need to include a brief explanation of the solution for each task 
 ## Checker
 
 To use the checker `local_checker.py`:
+<br>
 -> you need to have Python3 installed
+<br>
 -> you need to be in `./src`.
 
 
