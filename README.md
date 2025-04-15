@@ -8,6 +8,10 @@
 
 ---
 
+### DEADLINE HARD: 04.05.2025
+
+---
+
 #### ALEX IS BACK!
 Following the first task, Alex — our modern TikTok brainrot specialist — has returned with new challenges for you. In his mission to escape Instagram’s endless scroll, he has begun implementing a much more powerful algorithm that will revolutionize the world. In building this top-secret algorithm, Alex is looking for help with implementing certain parts he can’t handle right now.
 
