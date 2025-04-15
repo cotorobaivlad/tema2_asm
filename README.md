@@ -1,4 +1,4 @@
-# Homework 2 - Intrusion Detection with Suricata
+# Homework 2 - Debugging with Alex
 
 **Authors**
 - Nicolae-Cristian Macovei
