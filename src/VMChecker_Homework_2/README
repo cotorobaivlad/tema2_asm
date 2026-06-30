@@ -1,0 +1,73 @@
+TEMA 2 PCLP2
+
+Această temă a avut ca scop testarea cunoștințelor mele de programare în
+limbaj de asamblare pe x86. Prin intermediul celor 4 task-uri am reușit să îmi
+testez abilitățile și, pe alocuri, chiar să învăț despre manipularea unor
+structuri, procesare de date și implementarea de algoritmi clasici (sortare,
+Base64).
+
+TASK 1 - remove_numbers.asm
+
+Acest task presupunea scoaterea numerelor impare din listă, iar apoi, din
+lista rezultată, să eliminăm și numerele care sunt puteri de 2. Numerele
+rămase trebuie scrise în vectorul target, iar dimensiunea lui într-o variabilă
+separată. Pentru verificarea unui număr impar am folosit operația logică AND
+cu 1, dacă rezultatul este 1, nu trebuie adăugat în target. Dacă este par,
+verific dacă este o putere de 2 cu formula (n - 1) & n == 0. Dacă trece aceste
+condiții, salvez elementul în target și incrementez lungimea. La final,
+salvez lungimea în registrul cerut.
+
+TASK 2
+
+Subtask 1 - subtask1.asm
+
+Acest task a avut ca scop verificarea dacă un eveniment are date valide. Valid
+înseamnă să fie într-un interval cerut și să respecte calendarul cu luni între
+1-12 și zile valabile pentru fiecare lună, luând în considerare și anii
+bisecți. Am creat o buclă care extrage anul, luna și ziua din structură și le
+verifică. Pentru zi, am verificat să fie între 1-31. Pentru lunile cu 30 de
+zile, am tratat fiecare caz. Pentru februarie, am verificat dacă anul este
+multiplu de 4, dacă da, ziua trebuie să fie maxim 29, altfel maxim 28. Orice
+invaliditate seta validitatea pe 0 și trecea la următorul eveniment, adăugând
+36 la adresă, deoarece fiecare structură are 36 de octeți.
+
+Subtask 2 - subtask2.asm
+
+Acest task a avut ca scop sortarea evenimentelor valide. Am folosit algoritmul
+Bubble Sort. Inițial sortam după validitate, apoi după an, lună și zi. Dacă
+evenimentele erau egale ca dată, le comparam alfabetic după nume, caracter cu
+caracter. Datorită structurii de 36 de octeți, am putut folosi stiva pentru a
+face swap între două evenimente, folosind 9 iterații pentru fiecare swap.
+
+TASK 3 - base64.asm
+
+Acest task a presupus implementarea algoritmului de codificare a unui șir de
+octeți în format Base64. Am calculat mai întâi lungimea rezultatului. Apoi,
+luam câte 24 de biți (3 octeți) și îi împărțeam în 4 grupuri de câte 6 biți:
+primii 6 biți din primul octet, apoi 2 din primul și 4 din al doilea, apoi 4
+din al doilea și 2 din al treilea, și în final ultimii 6 biți din al treilea.
+Fiecare grupă era transformată în simbol și salvată în vectorul destinație.
+
+TASK 4 - sudoku.asm
+
+În acest task am implementat verificarea unui rând, coloane și box pentru a
+vedea dacă sunt valide (conțin elemente doar între [1, 9] și fiecare apare o
+singură dată). Am folosit un vector de frecvență inițializat cu 0. Parcurgeam
+rândul, coloana sau box-ul, și marcăm elementele vizitate. Dacă un element era
+deja vizitat sau în afara intervalului, returnam 2. Dacă toate sunt valide,
+returnam 1. La check_row și check_column am folosit formula row * 9 + col.
+La check_box am calculat poziția de start cu:
+
+start_row = (box / 3) * 3
+
+start_col = (box % 3) * 3
+Apoi parcurgeam zona 3x3 cu formula:
+
+pos = (start_row + row) * 9 + (start_col + col)
+
+Concluzie
+
+    Această temă m-a învățat să lucrez cu atenție cu registrii și stiva, 
+să aplic conceptele de bază: manipulare de biți, adresare directă și 
+utilizarea eficientă a resurselor în limbajul de asamblare.
+
